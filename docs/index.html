@@ -96,23 +96,36 @@
             </ul>
 
             <h2>3. Lagring av data</h2>
-            <p>All brukerdata lagres <strong>lokalt på din enhet</strong> ved hjelp av SwiftData og iOS Keychain. Ingen personopplysninger sendes til eller lagres på eksterne servere.</p>
+            <p>Handlelister, oppskrifter, tilbakemeldinger og preferanser lagres <strong>lokalt på din enhet</strong> ved hjelp av SwiftData og iOS Keychain.</p>
+            <p>Følgende data behandles også på vår server:</p>
+            <ul>
+                <li><strong>Enhets-ID</strong> — en anonym, app-spesifikk identifikator (iOS <code>identifierForVendor</code>) sendes med hvert API-kall og lagres på serveren i opptil 7 dager for å håndheve bruksbegrensninger (rate limiting). Denne kan ikke brukes til å spore deg på tvers av apper.</li>
+                <li><strong>IP-adresse og User-Agent</strong> — logges automatisk av webserveren ved hvert API-kall. Disse loggene følger Azure App Service sine standard oppbevaringsregler.</li>
+            </ul>
 
             <h2>4. AI-tjenester</h2>
-            <p>Appen bruker Azure OpenAI (via vår backend-server) for å generere oppskrifter og kategorisere varer. Når du genererer oppskrifter, sendes følgende til vår server:</p>
+            <p>Appen bruker Azure OpenAI (via vår backend-server) for å generere oppskrifter og kategorisere varer. Følgende data sendes til vår server og videresendes til Azure OpenAI:</p>
+            <h3>Ved oppskriftsgenerering:</h3>
             <ul>
                 <li>Antall ønskede måltider, dietttype og matpreferanser</li>
                 <li>Allergier og restriksjoner</li>
                 <li>Valgt butikkjede</li>
                 <li>Eventuelle aktive tilbud du har lagt inn</li>
+                <li>Egendefinerte instruksjoner (fritekst du skriver inn)</li>
+                <li>Maks tilberedningstid og budsjettnivå</li>
+                <li>Spesifikke ingredienser du ønsker</li>
             </ul>
-            <p>Denne informasjonen brukes kun til å generere relevante oppskrifter og lagres <strong>ikke</strong> på serveren. Backend-serveren fungerer kun som en proxy til Azure OpenAI og beholder ingen brukerdata.</p>
+            <h3>Ved varekategorisering:</h3>
+            <ul>
+                <li>Navnet på enkeltvarer du legger til i handlelisten (sendes kun når lokal kategorisering ikke er sikker nok)</li>
+            </ul>
+            <p>Denne informasjonen brukes kun til å generere relevante oppskrifter og kategorisere varer. Serveren lagrer ikke innholdet i forespørslene permanent; aggregert bruksstatistikk (antall forespørsler, responstid) holdes i minnet og slettes ved omstart.</p>
 
             <h2>5. Tredjepartstjenester</h2>
             <ul>
-                <li><strong>Azure OpenAI</strong> — brukes til AI-generering av oppskrifter. Data behandles i henhold til <a href="https://privacy.microsoft.com/privacystatement" target="_blank">Microsofts personvernerklæring</a>.</li>
+                <li><strong>Azure OpenAI (Microsoft)</strong> — brukes til AI-generering av oppskrifter og kategorisering av varer. All prompt-data (kostholdspreferanser, allergier, fritekst, varenavne) sendes til Microsofts Azure OpenAI-tjeneste. Data behandles i henhold til <a href="https://privacy.microsoft.com/privacystatement" target="_blank">Microsofts personvernerklæring</a> og <a href="https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy" target="_blank">Azure OpenAI Data Privacy</a>.</li>
             </ul>
-            <p>Appen bruker ingen analyse- eller sporingstjenester (ingen analytics, ingen reklame-SDK-er).</p>
+            <p>Appen bruker ingen analyse- eller sporingstjenester (ingen analytics, ingen reklame-SDK-er, ingen krasjrapportering).</p>
 
             <h2>6. Dine rettigheter</h2>
             <p>Siden all data lagres lokalt på din enhet, har du full kontroll:</p>
@@ -153,23 +166,36 @@
             </ul>
 
             <h2>3. Data Storage</h2>
-            <p>All user data is stored <strong>locally on your device</strong> using SwiftData and iOS Keychain. No personal data is sent to or stored on external servers.</p>
+            <p>Shopping lists, recipes, feedback, and preferences are stored <strong>locally on your device</strong> using SwiftData and iOS Keychain.</p>
+            <p>The following data is also processed on our server:</p>
+            <ul>
+                <li><strong>Device ID</strong> — an anonymous, app-specific identifier (iOS <code>identifierForVendor</code>) is sent with each API call and stored on the server for up to 7 days to enforce rate limits. This identifier cannot be used to track you across apps.</li>
+                <li><strong>IP address and User-Agent</strong> — automatically logged by the web server with each API call. These logs follow Azure App Service's default retention policies.</li>
+            </ul>
 
             <h2>4. AI Services</h2>
-            <p>The app uses Azure OpenAI (via our backend server) to generate recipes and categorize items. When you generate recipes, the following is sent to our server:</p>
+            <p>The app uses Azure OpenAI (via our backend server) to generate recipes and categorize items. The following data is sent to our server and forwarded to Azure OpenAI:</p>
+            <h3>When generating recipes:</h3>
             <ul>
                 <li>Number of desired meals, diet type, and food preferences</li>
                 <li>Allergies and restrictions</li>
                 <li>Selected store chain</li>
                 <li>Any active offers you have entered</li>
+                <li>Custom instructions (free-text you type)</li>
+                <li>Maximum cooking time and budget level</li>
+                <li>Specific ingredients you request</li>
             </ul>
-            <p>This information is used solely to generate relevant recipes and is <strong>not</strong> stored on the server. The backend server acts only as a proxy to Azure OpenAI and retains no user data.</p>
+            <h3>When categorizing items:</h3>
+            <ul>
+                <li>Names of individual items you add to your shopping list (sent only when local categorization is not confident enough)</li>
+            </ul>
+            <p>This information is used solely to generate relevant recipes and categorize items. The server does not permanently store request content; aggregated usage statistics (request counts, response times) are kept in memory and cleared on restart.</p>
 
             <h2>5. Third-Party Services</h2>
             <ul>
-                <li><strong>Azure OpenAI</strong> — used for AI recipe generation. Data is processed in accordance with <a href="https://privacy.microsoft.com/privacystatement" target="_blank">Microsoft's Privacy Statement</a>.</li>
+                <li><strong>Azure OpenAI (Microsoft)</strong> — used for AI recipe generation and item categorization. All prompt data (dietary preferences, allergies, free-text input, item names) is sent to Microsoft's Azure OpenAI service. Data is processed in accordance with <a href="https://privacy.microsoft.com/privacystatement" target="_blank">Microsoft's Privacy Statement</a> and <a href="https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy" target="_blank">Azure OpenAI Data Privacy</a>.</li>
             </ul>
-            <p>The app does not use any analytics or tracking services (no analytics SDKs, no advertising SDKs).</p>
+            <p>The app does not use any analytics or tracking services (no analytics SDKs, no advertising SDKs, no crash reporting).</p>
 
             <h2>6. Your Rights</h2>
             <p>Since all data is stored locally on your device, you have full control:</p>
