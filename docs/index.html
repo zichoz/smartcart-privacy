@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCart — Personvernerklæring</title>
+    <style>
+        :root {
+            --navy: #000080;
+            --blue: #0033A0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: #fafafa;
+            padding: 0;
+        }
+        header {
+            background: var(--navy);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+        header p { opacity: 0.8; font-size: 0.95rem; }
+        main {
+            max-width: 720px;
+            margin: 2rem auto;
+            padding: 0 1.5rem 3rem;
+        }
+        h2 {
+            color: var(--navy);
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+        p, li { margin-bottom: 0.6rem; font-size: 1rem; }
+        ul { padding-left: 1.5rem; }
+        .updated {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 3rem;
+        }
+        a { color: var(--blue); }
+        .lang-toggle {
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .lang-toggle button {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin: 0 0.25rem;
+        }
+        .lang-toggle button.active {
+            background: var(--navy);
+        }
+        .lang-section { display: none; }
+        .lang-section.active { display: block; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SmartCart</h1>
+        <p>Personvernerklæring / Privacy Policy</p>
+    </header>
+
+    <main>
+        <div class="lang-toggle">
+            <button id="btn-nb" class="active" onclick="showLang('nb')">Norsk</button>
+            <button id="btn-en" onclick="showLang('en')">English</button>
+        </div>
+
+        <!-- NORWEGIAN -->
+        <div id="lang-nb" class="lang-section active">
+            <h2>1. Introduksjon</h2>
+            <p>SmartCart («appen») er en iOS-app utviklet av Nicholas Mork. Denne personvernerklæringen forklarer hvordan appen behandler dine opplysninger.</p>
+            <p>Vi tar personvernet ditt på alvor. SmartCart er designet slik at dine personopplysninger forblir på din enhet.</p>
+
+            <h2>2. Hvilke opplysninger behandles</h2>
+            <p>SmartCart kan behandle følgende typer opplysninger:</p>
+            <ul>
+                <li><strong>Kostholdspreferanser</strong> — dietttype (vegetarisk, vegan, pescetariansk, keto, glutenfri, blandet)</li>
+                <li><strong>Allergier og restriksjoner</strong> — matallergier du oppgir</li>
+                <li><strong>Handlelister</strong> — varer, mengder, butikk og kategorier</li>
+                <li><strong>Oppskriftstilbakemeldinger</strong> — likt/avvist/brukt oppskrifter og begrunnelser</li>
+                <li><strong>Butikkjede-preferanse</strong> — valgt butikkjede og lojalitetsprogram</li>
+                <li><strong>Husholdsartikler</strong> — vanlige husholdningsvarer du velger under oppsett</li>
+            </ul>
+
+            <h2>3. Lagring av data</h2>
+            <p>All brukerdata lagres <strong>lokalt på din enhet</strong> ved hjelp av SwiftData og iOS Keychain. Ingen personopplysninger sendes til eller lagres på eksterne servere.</p>
+
+            <h2>4. AI-tjenester</h2>
+            <p>Appen bruker Azure OpenAI (via vår backend-server) for å generere oppskrifter og kategorisere varer. Når du genererer oppskrifter, sendes følgende til vår server:</p>
+            <ul>
+                <li>Antall ønskede måltider, dietttype og matpreferanser</li>
+                <li>Allergier og restriksjoner</li>
+                <li>Valgt butikkjede</li>
+                <li>Eventuelle aktive tilbud du har lagt inn</li>
+            </ul>
+            <p>Denne informasjonen brukes kun til å generere relevante oppskrifter og lagres <strong>ikke</strong> på serveren. Backend-serveren fungerer kun som en proxy til Azure OpenAI og beholder ingen brukerdata.</p>
+
+            <h2>5. Tredjepartstjenester</h2>
+            <ul>
+                <li><strong>Azure OpenAI</strong> — brukes til AI-generering av oppskrifter. Data behandles i henhold til <a href="https://privacy.microsoft.com/privacystatement" target="_blank">Microsofts personvernerklæring</a>.</li>
+            </ul>
+            <p>Appen bruker ingen analyse- eller sporingstjenester (ingen analytics, ingen reklame-SDK-er).</p>
+
+            <h2>6. Dine rettigheter</h2>
+            <p>Siden all data lagres lokalt på din enhet, har du full kontroll:</p>
+            <ul>
+                <li><strong>Sletting</strong> — Du kan slette alle data via Innstillinger → Tilbakestill alle data, eller ved å avinstallere appen.</li>
+                <li><strong>Innsyn</strong> — All data er synlig i appen (handlelister, oppskrifter, preferanser).</li>
+                <li><strong>Dataportabilitet</strong> — Data eksisterer kun på din enhet.</li>
+            </ul>
+
+            <h2>7. Barn</h2>
+            <p>SmartCart er ikke rettet mot barn under 13 år, og vi samler ikke bevisst inn opplysninger fra barn.</p>
+
+            <h2>8. Endringer</h2>
+            <p>Vi kan oppdatere denne personvernerklæringen fra tid til annen. Den nyeste versjonen vil alltid være tilgjengelig på denne siden.</p>
+
+            <h2>9. Kontakt</h2>
+            <p>Har du spørsmål om personvernet ditt i SmartCart? Kontakt oss via:</p>
+            <ul>
+                <li>GitHub: <a href="https://github.com/zichoz/SmartCart" target="_blank">github.com/zichoz/SmartCart</a></li>
+            </ul>
+        </div>
+
+        <!-- ENGLISH -->
+        <div id="lang-en" class="lang-section">
+            <h2>1. Introduction</h2>
+            <p>SmartCart ("the app") is an iOS app developed by Nicholas Mork. This privacy policy explains how the app processes your information.</p>
+            <p>We take your privacy seriously. SmartCart is designed so that your personal data remains on your device.</p>
+
+            <h2>2. Information We Process</h2>
+            <p>SmartCart may process the following types of information:</p>
+            <ul>
+                <li><strong>Dietary preferences</strong> — diet type (vegetarian, vegan, pescatarian, keto, gluten-free, mixed)</li>
+                <li><strong>Allergies and restrictions</strong> — food allergies you provide</li>
+                <li><strong>Shopping lists</strong> — items, quantities, store, and categories</li>
+                <li><strong>Recipe feedback</strong> — liked/rejected/used recipes and reasons</li>
+                <li><strong>Store chain preference</strong> — selected store chain and loyalty program</li>
+                <li><strong>Household items</strong> — common household items selected during setup</li>
+            </ul>
+
+            <h2>3. Data Storage</h2>
+            <p>All user data is stored <strong>locally on your device</strong> using SwiftData and iOS Keychain. No personal data is sent to or stored on external servers.</p>
+
+            <h2>4. AI Services</h2>
+            <p>The app uses Azure OpenAI (via our backend server) to generate recipes and categorize items. When you generate recipes, the following is sent to our server:</p>
+            <ul>
+                <li>Number of desired meals, diet type, and food preferences</li>
+                <li>Allergies and restrictions</li>
+                <li>Selected store chain</li>
+                <li>Any active offers you have entered</li>
+            </ul>
+            <p>This information is used solely to generate relevant recipes and is <strong>not</strong> stored on the server. The backend server acts only as a proxy to Azure OpenAI and retains no user data.</p>
+
+            <h2>5. Third-Party Services</h2>
+            <ul>
+                <li><strong>Azure OpenAI</strong> — used for AI recipe generation. Data is processed in accordance with <a href="https://privacy.microsoft.com/privacystatement" target="_blank">Microsoft's Privacy Statement</a>.</li>
+            </ul>
+            <p>The app does not use any analytics or tracking services (no analytics SDKs, no advertising SDKs).</p>
+
+            <h2>6. Your Rights</h2>
+            <p>Since all data is stored locally on your device, you have full control:</p>
+            <ul>
+                <li><strong>Deletion</strong> — You can delete all data via Settings → Reset All Data, or by uninstalling the app.</li>
+                <li><strong>Access</strong> — All data is visible within the app (shopping lists, recipes, preferences).</li>
+                <li><strong>Data portability</strong> — Data exists only on your device.</li>
+            </ul>
+
+            <h2>7. Children</h2>
+            <p>SmartCart is not directed at children under 13, and we do not knowingly collect information from children.</p>
+
+            <h2>8. Changes</h2>
+            <p>We may update this privacy policy from time to time. The latest version will always be available on this page.</p>
+
+            <h2>9. Contact</h2>
+            <p>If you have questions about your privacy in SmartCart, contact us via:</p>
+            <ul>
+                <li>GitHub: <a href="https://github.com/zichoz/SmartCart" target="_blank">github.com/zichoz/SmartCart</a></li>
+            </ul>
+        </div>
+
+        <p class="updated">Sist oppdatert / Last updated: 15. februar 2026</p>
+    </main>
+
+    <script>
+        function showLang(lang) {
+            document.querySelectorAll('.lang-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.lang-toggle button').forEach(el => el.classList.remove('active'));
+            document.getElementById('lang-' + lang).classList.add('active');
+            document.getElementById('btn-' + lang).classList.add('active');
+        }
+    </script>
+</body>
+</html>
